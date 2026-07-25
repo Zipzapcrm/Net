@@ -1,0 +1,165 @@
+# دليل رفع ZipZap CRM على Google Sheets
+
+## تنبيه مهم: الإعداد الحالي لا يحتاج ملفات CSV
+
+النسخة الحالية تنشئ كل التبويبات المطلوبة تلقائياً من خلال تشغيل `setupDatabase` مرة واحدة داخل ملف Google Sheet الرئيسي. تجاهل تعليمات رفع CSV وIMPORTRANGE القديمة أدناه؛ فهي تخص إصداراً سابقاً.
+
+## الخطوة 1: إنشاء Google Sheet رئيسي وتشغيل الإعداد
+
+### 1.1 افتح Google Drive
+- روح على [drive.google.com](https://drive.google.com)
+- سجّل دخول بحسابك
+
+### 1.2 اعمل Folder جديد
+- اضغط على "New" → "Folder"
+- سمّيه "ZipZap CRM"
+
+### 1.3 رفع ملفات CSV
+- افتح الفولدر
+- اضغط "New" → "File upload"
+- ارفع كل ملفات CSV دي (7 ملفات):
+  - Orders.csv
+  - OrderItems.csv
+  - Inventory.csv
+  - Products.csv
+  - Pricing.csv
+  - Suppliers.csv
+  - Summary.csv
+
+### 1.4 فتح كل ملف كـ Google Sheet
+- اضغط على كل ملف CSV
+- هيفتح في Google Sheets Viewer
+- اضغط "Open with Google Sheets"
+- هيفتح كـ Sheet جديد
+- سمّي الـ Sheet بنفس الاسم (مثلاً: Orders)
+
+### 1.5 تأكد من أسماء الـ Sheets
+- لازم تكون بالظبط كده:
+  - Orders
+  - OrderItems
+  - Inventory
+  - Products
+  - Pricing
+  - Suppliers
+  - Summary
+
+---
+
+## الخطوة 2: ربط الـ Sheets ببعض
+
+### 2.1 اعمل Google Sheet رئيسي
+- اضغط "New" → "Google Sheets"
+- سمّيه "ZipZap CRM Master"
+- ده هيبقى الـ Sheet الرئيسي
+
+### 2.2 استورد البيانات من الـ Sheets الفرعية
+- في كل Tab (Sheet) في الـ Master، استخدم دالة IMPORTRANGE
+
+مثلاً في Tab "Orders":
+```
+=IMPORTRANGE("URL_OF_ORDERS_SHEET", "Sheet1!A1:Z1000")
+```
+
+### 2.3 أو أبسط: استخدم الـ API
+- مش لازم تربطهم - الـ API هيقرأ من كل Sheet لوحده
+
+---
+
+## الخطوة 3: إنشاء Google Apps Script API
+
+### 3.1 افتح Apps Script
+- من الـ Sheet الرئيسي، روح على "Extensions" → "Apps Script"
+
+### 3.2 الصق الكود
+- امسح الكود الافتراضي
+- أنشئ ملفين باسم "DatabaseSetup.gs" و"Code.gs"
+- انسخ محتوى الملفين المطابقين من هذا المجلد
+- شغّل الدالة setupDatabase مرة واحدة قبل النشر
+
+### 3.3 احفظ
+- اضغط Ctrl+S (أو File → Save)
+- سمّي المشروع "ZipZap CRM API"
+
+### 3.4 انشر الـ API
+- اضغط "Deploy" → "New deployment"
+- في "Type" اختار "Web app"
+- في "Description" اكتب "ZipZap CRM API v1"
+- في "Execute as" اختار "Me"
+- في "Who has access" اختار حسابك فقط للاختبار أو مستخدمي نطاق الشركة المصرح لهم. لا تختار "Anyone".
+- اضغط "Deploy"
+- هيسألك عن الصلاحيات - اضغط "Authorize"
+- اختار حسابك
+- اضغط "Advanced" → "Go to ZipZap CRM API (unsafe)"
+- اضغط "Allow"
+- هيديك الـ URL - خده واحفظه
+
+### 3.5 الـ URL هيشكل كده:
+```
+https://script.google.com/macros/s/AKfycbxXXXXXXXXXXXXXXXXXXXXXXXX/exec
+```
+
+---
+
+## الخطوة 4: جرب الـ API
+
+### 4.1 جرب في المتصفح
+- افتح الـ URL ده في المتصفح:
+```
+سجّل الدخول من واجهة `index.html` ثم اضغط مزامنة. عمليات القراءة أصبحت محمية بجلسة ولا تعمل عبر رابط GET مباشر.
+```
+
+### 4.2 لو شغال صح، هيرجعلك JSON فيه كل البيانات
+
+---
+
+## الخطوة 5: ربط الموقع بالـ API
+
+### 5.1 افتح ملف index.html
+- افتحه في أي محرر نصوص
+- دور على السطر ده:
+```javascript
+const API_URL = 'YOUR_GOOGLE_SCRIPT_URL_HERE';
+```
+
+### 5.2 غيّر الـ URL
+- حط الـ URL اللي خدته من Google Apps Script
+
+### 5.3 ارفع الموقع على GitHub Pages
+- اعمل Repo جديد على GitHub
+  - ارفع ملف index.html
+- روح على Settings → Pages
+- فعّل GitHub Pages
+- الموقع هيشتغل!
+
+---
+
+## ⚠️ ملاحظات مهمة:
+
+1. **الـ API URL** لازم يتغيّر لكل مشروع (مش نفسه)
+2. **أول مرة** هتحتاج تسمح للـ Google بالوصول
+3. **الحدود**: 50,000 طلب/يوم (مجاني - أكتر من كفاية)
+4. **الأمان**: لو عايز أمان أقوى، استخدم Firebase
+5. **التحديث**: البيانات بتتحدث فورياً - أي تغيير في الشيت يظهر في الموقع
+
+---
+
+## 🔧 API Endpoints:
+
+| Action | الوصف | Method |
+|--------|-------|--------|
+| `getAll` | يجلب البيانات المسموح بها للمستخدم الحالي | POST + جلسة |
+| `login` | تسجيل الدخول وإنشاء جلسة | POST |
+| `addOrder` | ضيف طلب | POST |
+| `addCustomer` | ضيف عميل | POST |
+| `updateOrder` | حدّث طلب | POST |
+| `updateInventory` | حدّث مخزون | POST |
+| `deleteOrder` | امسح طلب | POST |
+
+---
+
+## 📞 لو فيه مشكلة:
+
+1. تأكد إن أسماء الـ Sheets صح
+2. تأكد إن الـ API URL صح
+3. جرب الـ API في المتصفح الأول
+4. افتح Console في الموقع (F12) شوف الأخطاء
