@@ -1,0 +1,17 @@
+[
+  {
+    "content": "Inspect the existing order/customer flow and data model",
+    "active_form": "Inspecting the order and customer flow",
+    "status": "completed"
+  },
+  {
+    "content": "Implement customer autofill with editable address and phone",
+    "active_form": "Implementing editable customer autofill",
+    "status": "completed"
+  },
+  {
+    "content": "Build or run checks to verify the change",
+    "active_form": "Verifying the change",
+    "status": "completed"
+  }
+]

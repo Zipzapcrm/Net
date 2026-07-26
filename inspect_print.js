@@ -1,0 +1,1 @@
+const fs=require('fs');const p='C:/Users/Capito/Downloads/Fashion_CRM_V12_Complete (9)/New folder/index.html';const l=fs.readFileSync(p,'utf8').split(/\r?\n/);for(const [a,b] of [[1560,1735],[2440,2520]]){console.log(`---${a}-${b}---`);for(let i=a-1;i<Math.min(b,l.length);i++)console.log(`${i+1}: ${l[i]}`)}

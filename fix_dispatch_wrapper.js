@@ -1,0 +1,1 @@
+const fs=require('fs');const p='C:\\Users\\Capito\\Downloads\\Fashion_CRM_V12_Complete (9)\\New folder\\Code.gs';let s=fs.readFileSync(p,'utf8');const first=s.indexOf('function dispatchWrite_(');s=s.slice(0,first)+s.slice(first).replace('function dispatchWrite_(','function dispatchWriteBase_(');s=s.replace("const dispatchWriteBase_=dispatchWrite_;\n",'');fs.writeFileSync(p,s);

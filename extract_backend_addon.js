@@ -1,0 +1,1 @@
+const fs=require('fs');const base='C:\\Users\\Capito\\Downloads\\Fashion_CRM_V12_Complete (9)\\New folder\\';const py=fs.readFileSync(base+'apply_backend.py','utf8');const start=py.indexOf('/** Dispatch & Return workflow');const end=py.lastIndexOf("'''",start);if(start<0||end<0)throw Error('marker');fs.writeFileSync(base+'backend_addon.txt',py.slice(start,end));

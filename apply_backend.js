@@ -1,0 +1,11 @@
+const fs=require('fs');
+const base='C:\\Users\\Capito\\Downloads\\Fashion_CRM_V12_Complete (9)\\New folder\\';
+let s=fs.readFileSync(base+'DatabaseSetup.gs','utf8');
+s=s.replace("'مرجع الطلب الفريد', 'عدد مرات التعامل', 'بداية الإتاحة', 'نهاية الإتاحة'", "'مرجع الطلب الفريد', 'عدد مرات التعامل', 'بداية الإتاحة', 'نهاية الإتاحة', 'عربون التأمين', 'خصم التأمين للتوالف', 'غرامة التوالف', 'إجمالي التوالف'");
+s=s.replace("  ActivityLog: ['Timestamp', 'User', 'Action', 'Entity Type', 'Entity Ref'],", "  ActivityLog: ['Timestamp', 'User', 'Action', 'Entity Type', 'Entity Ref'],\n  InventoryMovements: ['رقم الحركة', 'التاريخ', 'مرجع الطلب', 'المنتج', 'التصنيف', 'سليم', 'تالف', 'مفقود', 'قيمة التلف/الفقد', 'ملاحظات'],\n  ReturnRecords: ['مرجع الطلب', 'التاريخ', 'الحالة', 'إجمالي التوالف', 'خصم التأمين', 'الغرامة', 'تفاصيل'],");
+s=s.replace("Employees:['الموظفين','إدارة الموظفين'], ActivityLog:['سجل النشاطات','النشاطات'], Summary", "Employees:['الموظفين','إدارة الموظفين'], ActivityLog:['سجل النشاطات','النشاطات'], InventoryMovements:['حركات المخزون'], ReturnRecords:['سجل الاستلام'], Summary");
+fs.writeFileSync(base+'DatabaseSetup.gs',s);
+let c=fs.readFileSync(base+'Code.gs','utf8');
+c=c.replace('  ensureAvailabilityColumns_();','  ensureAvailabilityColumns_();\n  ensureDispatchReturnSchema_();');
+const addon=fs.readFileSync(base+'backend_addon.txt','utf8');
+fs.writeFileSync(base+'Code.gs',c+'\n'+addon);
